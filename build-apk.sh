@@ -21,13 +21,16 @@ mkdir -p "$WORK/classes" "$WORK/dex"
 sed 's|<manifest |<manifest package="com.hak78.lgirremote" |' \
   app/src/main/AndroidManifest.xml > "$WORK/AndroidManifest.xml"
 
+"$BT/aapt2" compile --dir app/src/main/res -o "$WORK/res.zip"
+
 "$BT/aapt2" link \
+  "$WORK/res.zip" \
   --manifest "$WORK/AndroidManifest.xml" \
   -I "$ANDROID_JAR" \
   --min-sdk-version 26 \
   --target-sdk-version 34 \
-  --version-code 3 \
-  --version-name 0.3 \
+  --version-code 5 \
+  --version-name 0.5 \
   --rename-manifest-package com.hak78.lgirremote \
   -o "$WORK/unsigned.apk"
 
