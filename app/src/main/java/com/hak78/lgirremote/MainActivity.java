@@ -3,6 +3,8 @@ package com.hak78.lgirremote;
 import android.app.Activity;
 import android.content.Context;
 import android.hardware.ConsumerIrManager;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
@@ -15,6 +17,15 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
     private ConsumerIrManager ir;
     private TextView status;
+    // ألوان المجموعات: كل مجموعة بلونها
+    private static final int C_POWER = 0xFFD32F2F;   // أحمر
+    private static final int C_INPUT = 0xFF7B1FA2;   // بنفسجي
+    private static final int C_VOLUME = 0xFF1565C0;  // أزرق للصوت
+    private static final int C_CHANNEL = 0xFF2E7D32; // أخضر للقنوات
+    private static final int C_MENU = 0xFFEF6C00;    // برتقالي للقوائم
+    private static final int C_NAV = 0xFF00838F;     // فيروزي للأسهم وOK
+    private static final int C_BACK = 0xFF546E7A;    // رمادي مزرق للرجوع والخروج
+    private static final int C_DIGITS = 0xFFF9A825;  // ذهبي للأرقام
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,29 +52,36 @@ public class MainActivity extends Activity {
         GridLayout grid = new GridLayout(this);
         grid.setColumnCount(3);
 
-        addButton(grid, "⏻ Power", LgCodes.POWER);
-        addButton(grid, "Input", LgCodes.INPUT);
-        addButton(grid, "Mute 🔇", LgCodes.MUTE);
+        addButton(grid, "⏻ Power", LgCodes.POWER, C_POWER);
+        addButton(grid, "Input", LgCodes.INPUT, C_INPUT);
+        addButton(grid, "Mute 🔇", LgCodes.MUTE, C_VOLUME);
 
-        addButton(grid, "Vol +", LgCodes.VOL_UP);
-        addButton(grid, "CH +", LgCodes.CH_UP);
-        addButton(grid, "Home", LgCodes.HOME);
+        addButton(grid, "Vol +", LgCodes.VOL_UP, C_VOLUME);
+        addButton(grid, "CH +", LgCodes.CH_UP, C_CHANNEL);
+        addButton(grid, "Home", LgCodes.HOME, C_MENU);
 
-        addButton(grid, "Vol -", LgCodes.VOL_DOWN);
-        addButton(grid, "CH -", LgCodes.CH_DOWN);
-        addButton(grid, "Menu", LgCodes.MENU);
+        addButton(grid, "Vol -", LgCodes.VOL_DOWN, C_VOLUME);
+        addButton(grid, "CH -", LgCodes.CH_DOWN, C_CHANNEL);
+        addButton(grid, "Menu", LgCodes.MENU, C_MENU);
 
-        addButton(grid, "", -1);
-        addButton(grid, "▲", LgCodes.UP);
-        addButton(grid, "", -1);
+        addButton(grid, "", -1, 0);
+        addButton(grid, "▲", LgCodes.UP, C_NAV);
+        addButton(grid, "", -1, 0);
 
-        addButton(grid, "◀", LgCodes.LEFT);
-        addButton(grid, "OK", LgCodes.OK);
-        addButton(grid, "▶", LgCodes.RIGHT);
+        addButton(grid, "◀", LgCodes.LEFT, C_NAV);
+        addButton(grid, "OK", LgCodes.OK, C_NAV);
+        addButton(grid, "▶", LgCodes.RIGHT, C_NAV);
 
-        addButton(grid, "Back ↩", LgCodes.BACK);
-        addButton(grid, "▼", LgCodes.DOWN);
-        addButton(grid, "", -1);
+        addButton(grid, "Back ↩", LgCodes.BACK, C_BACK);
+        addButton(grid, "▼", LgCodes.DOWN, C_NAV);
+        addButton(grid, "Exit", LgCodes.EXIT, C_BACK);
+
+        for (int d = 1; d <= 9; d++) {
+            addButton(grid, String.valueOf(d), LgCodes.DIGITS[d], C_DIGITS);
+        }
+        addButton(grid, "", -1, 0);
+        addButton(grid, "0", LgCodes.DIGITS[0], C_DIGITS);
+        addButton(grid, "", -1, 0);
 
         root.addView(grid);
 
@@ -87,10 +105,20 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void addButton(GridLayout grid, String label, int command) {
+    private void addButton(GridLayout grid, String label, int command, int color) {
         Button b = new Button(this);
         b.setText(label);
         b.setTextSize(18);
+        b.setAllCaps(false);
+        if (command >= 0) {
+            GradientDrawable bg = new GradientDrawable();
+            bg.setShape(GradientDrawable.RECTANGLE);
+            bg.setCornerRadius(36f);
+            bg.setColor(color);
+            bg.setStroke(3, Color.argb(90, 0, 0, 0));
+            b.setBackground(bg);
+            b.setTextColor(color == C_DIGITS ? Color.BLACK : Color.WHITE);
+        }
         GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
         lp.width = 0;
         lp.height = 170;

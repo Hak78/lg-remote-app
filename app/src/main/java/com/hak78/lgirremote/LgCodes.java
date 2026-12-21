@@ -33,6 +33,11 @@ public final class LgCodes {
     public static final int DOWN = 0x41;
     public static final int LEFT = 0x07;
     public static final int RIGHT = 0x06;
+    public static final int EXIT = 0x5B;
+    // Number keys 0-9 are 0x10-0x19 (LG External Control manual).
+    public static final int[] DIGITS = {
+        0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19
+    };
 
     private LgCodes() {}
 }

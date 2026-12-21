@@ -26,8 +26,8 @@ sed 's|<manifest |<manifest package="com.hak78.lgirremote" |' \
   -I "$ANDROID_JAR" \
   --min-sdk-version 26 \
   --target-sdk-version 34 \
-  --version-code 1 \
-  --version-name 0.1 \
+  --version-code 3 \
+  --version-name 0.3 \
   --rename-manifest-package com.hak78.lgirremote \
   -o "$WORK/unsigned.apk"
 

@@ -15,7 +15,9 @@ public class NecCheck {
             {LgCodes.MUTE, 0x09}, {LgCodes.CH_UP, 0x00}, {LgCodes.CH_DOWN, 0x01},
             {LgCodes.INPUT, 0x0B}, {LgCodes.HOME, 0x7C}, {LgCodes.MENU, 0x43},
             {LgCodes.BACK, 0x28}, {LgCodes.OK, 0x44}, {LgCodes.UP, 0x40},
-            {LgCodes.DOWN, 0x41}, {LgCodes.LEFT, 0x07}, {LgCodes.RIGHT, 0x06}
+            {LgCodes.DOWN, 0x41}, {LgCodes.LEFT, 0x07}, {LgCodes.RIGHT, 0x06},
+            {LgCodes.EXIT, 0x5B}, {LgCodes.DIGITS[0], 0x10}, {LgCodes.DIGITS[1], 0x11},
+            {LgCodes.DIGITS[5], 0x15}, {LgCodes.DIGITS[9], 0x19}
         };
         for (int[] c : cases) {
             int[] p = NecPattern.build(LgCodes.ADDRESS, c[0]);
