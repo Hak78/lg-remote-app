@@ -57,6 +57,14 @@ Input ‏0x0B، Home ‏0x7C، Menu ‏0x43، Back ‏0x28، OK ‏0x44،
 
 ## البناء من المصدر
 
+صور الأيقونة PNG ما راهيش في المستودع، تتولد من سكربت نصي.
+بعد النسخ (clone) شغل هذا مرة وحدة قبل البناء:
+
+```bash
+pip install Pillow
+python3 tools/make_icon.py
+```
+
 يلزم JDK 17 وAndroid SDK (platform 34 وbuild-tools 34):
 
 ```bash

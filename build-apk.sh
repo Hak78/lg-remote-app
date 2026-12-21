@@ -12,6 +12,14 @@ JAVAC_BIN="${JAVA_HOME:+$JAVA_HOME/bin/}javac"
 KEYTOOL_BIN="${JAVA_HOME:+$JAVA_HOME/bin/}keytool"
 BT="$ANDROID_HOME/build-tools/34.0.0"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
+# Icon PNGs are generated, not stored in the repo.
+if [ ! -f app/src/main/res/mipmap-xxxhdpi/ic_launcher.png ]; then
+  python3 tools/make_icon.py || {
+    echo "Icon missing: run 'pip install Pillow && python3 tools/make_icon.py'" >&2
+    exit 1
+  }
+fi
+
 WORK="build/manual"
 rm -rf "$WORK"
 mkdir -p "$WORK/classes" "$WORK/dex"
